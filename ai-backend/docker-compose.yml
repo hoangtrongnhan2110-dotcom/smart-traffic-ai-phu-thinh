@@ -1,0 +1,11 @@
+services:
+  traffic-ai:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - CORS_ORIGINS=*
+      - VEHICLE_MODEL=yolov8n.pt
+    volumes:
+      - ./models:/app/models
+    restart: unless-stopped
